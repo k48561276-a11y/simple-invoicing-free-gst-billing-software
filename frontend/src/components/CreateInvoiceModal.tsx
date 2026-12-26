@@ -1,5 +1,5 @@
-import { lineRemoval } from '../pages/invoices/lineRemoval';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { lineRemoval } from '../pages/invoices/lineRemoval';
 import { invoiceToastMessage } from '../utils/invoiceToast';
 import { invoiceSaveWarningMessage } from '../utils/invoiceSaveWarnings';
 import { Lock, Trash2 } from 'lucide-react';
@@ -580,7 +580,7 @@ export default function CreateInvoiceModal({
               <div className="stack">
                 {items.map((item, index) => {
                   const removal = lineRemoval(item, items.length);
-                  const removeLabel = removal === 'remove' ? `Remove line item ${index + 1}` : 'Clear line item 1';
+                  const removeLabel = `${removal === 'remove' ? 'Remove' : 'Clear'} line item ${index + 1}`;
                   const selectedProduct = products.find((p) => p.id === Number(item.productId));
                   const selectedUnit = selectedProduct?.unit || 'Pieces';
                   const allowDecimalQuantity = Boolean(selectedProduct?.allow_decimal);

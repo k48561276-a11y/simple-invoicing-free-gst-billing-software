@@ -3242,7 +3242,7 @@ export default function InvoicesPage() {
           && (qtyHelpShown || Boolean(shownLineProblem(item, 'quantity')) || Boolean(shownLineProblem(item, 'price')));
 
         const removal = lineRemoval(item, items.length);
-        const removeLabel = removal === 'remove' ? `Remove line item ${index + 1}` : 'Clear line item 1';
+        const removeLabel = `${removal === 'remove' ? 'Remove' : 'Clear'} line item ${index + 1}`;
         const removeLineButton = (
           <button
             type="button"
